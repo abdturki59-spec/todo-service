@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сервис To-do</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .to-do {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .to-do__title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .to-do__form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .to-do__input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .to-do__input::placeholder {
+            color: #999;
+        }
+
+        .to-do__button {
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .to-do__button:hover {
+            background-color: #555;
+        }
+
+        .to-do__list {
+            list-style: none;
+        }
+
+        .to-do__item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .to-do__item:last-child {
+            border-bottom: none;
+        }
+
+        .to-do__item-text {
+            flex: 1;
+            color: #333;
+            word-break: break-word;
+        }
+
+        .to-do__item-button {
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .to-do__item-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .to-do__item-button_type_delete {
+            background-color: #ffebee;
+            color: #c62828;
+            border-color: #c62828;
+        }
+
+        .to-do__item-button_type_delete:hover {
+            background-color: #ffcdd2;
+        }
+    </style>
+</head>
+<body>
+    <div class="to-do">
+        <h1 class="to-do__title">Список дел</h1>
+        
+        <form class="to-do__form">
+            <input 
+                type="text" 
+                class="to-do__input" 
+                placeholder="Следующее дело..."
+                required
+            >
+            <button type="submit" class="to-do__button">Добавить</button>
+        </form>
+
+        <ul class="to-do__list"></ul>
+
+        <template id="to-do__item-template">
+            <li class="to-do__item">
+                <span class="to-do__item-text"></span>
+                <button class="to-do__item-button to-do__item-button_type_edit" type="button" aria-label="Редактировать">Редактировать</button>
+                <button class="to-do__item-button to-do__item-button_type_duplicate" type="button" aria-label="Копировать">Копировать</button>
+                <button class="to-do__item-button to-do__item-button_type_delete" type="button" aria-label="Удалить">Удалить</button>
+            </li>
+        </template>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+</html>
